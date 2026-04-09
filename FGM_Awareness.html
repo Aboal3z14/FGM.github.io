@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FGM: Truth, Myths & Reality — A Global Awareness Site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --surface: #111118;
+  --card: #16161f;
+  --border: rgba(255,255,255,0.07);
+  --accent: #e8735a;
+  --accent2: #c4a882;
+  --gold: #d4af7a;
+  --teal: #5abfb7;
+  --text: #f0ede8;
+  --muted: #8a8795;
+  --danger: #e05555;
+  --success: #5ab88a;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  position: fixed; width: 12px; height: 12px;
+  background: var(--accent); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, background 0.2s, width 0.2s, height 0.2s;
+  mix-blend-mode: screen;
+}
+.cursor-ring {
+  position: fixed; width: 36px; height: 36px;
+  border: 1.5px solid rgba(232,115,90,0.5); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s ease, width 0.2s, height 0.2s;
+}
+body:has(a:hover) .cursor, body:has(button:hover) .cursor { width: 20px; height: 20px; background: var(--gold); }
+body:has(a:hover) .cursor-ring, body:has(button:hover) .cursor-ring { width: 50px; height: 50px; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+/* Navigation */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.2rem 3rem;
+  background: rgba(10,10,15,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s;
+}
+.nav-logo {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent); opacity: 0.85;
+}
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  color: var(--muted); text-decoration: none; font-size: 0.85rem;
+  letter-spacing: 0.05em; transition: color 0.2s;
+  font-family: 'DM Mono', monospace;
+}
+.nav-links a:hover { color: var(--text); }
+
+/* Hero Section */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start;
+  padding: 0 8vw; position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; overflow: hidden;
+}
+.hero-circle {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,115,90,0.15) 0%, transparent 70%);
+  animation: pulse-float 8s ease-in-out infinite;
+}
+.hero-circle:nth-child(1) { width: 700px; height: 700px; top: -200px; right: -200px; animation-delay: 0s; }
+.hero-circle:nth-child(2) { width: 400px; height: 400px; bottom: 0; left: -100px; animation-delay: 3s;
+  background: radial-gradient(circle, rgba(90,191,183,0.1) 0%, transparent 70%); }
+.hero-circle:nth-child(3) { width: 200px; height: 200px; top: 40%; right: 20%; animation-delay: 5s;
+  background: radial-gradient(circle, rgba(196,168,130,0.12) 0%, transparent 70%); }
+
+@keyframes pulse-float {
+  0%, 100% { transform: scale(1) translateY(0); opacity: 0.7; }
+  50% { transform: scale(1.1) translateY(-20px); opacity: 1; }
+}
+
+.hero-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 2rem;
+  opacity: 0; animation: fade-up 0.8s 0.3s forwards;
+}
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.5rem, 8vw, 7.5rem);
+  line-height: 0.95; font-weight: 900;
+  margin-bottom: 2rem;
+  opacity: 0; animation: fade-up 0.8s 0.5s forwards;
+}
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero h1 span { display: block; color: var(--gold); }
+.hero-sub {
+  max-width: 520px; font-size: 1.05rem; line-height: 1.7;
+  color: var(--muted); margin-bottom: 3rem;
+  opacity: 0; animation: fade-up 0.8s 0.7s forwards;
+}
+.hero-cta {
+  display: flex; gap: 1.2rem; flex-wrap: wrap;
+  opacity: 0; animation: fade-up 0.8s 0.9s forwards;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.9rem 2.2rem; background: var(--accent);
+  color: white; border: none; border-radius: 3px;
+  font-family: 'DM Mono', monospace; font-size: 0.8rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: none; text-decoration: none;
+  transition: all 0.3s; position: relative; overflow: hidden;
+}
+.btn-primary::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(255,255,255,0.15);
+  transform: translateX(-100%); transition: transform 0.3s;
+}
+.btn-primary:hover::after { transform: translateX(0); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 0.9rem 2.2rem; background: transparent;
+  color: var(--text); border: 1px solid var(--border);
+  border-radius: 3px; font-family: 'DM Mono', monospace;
+  font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: none; text-decoration: none; transition: all 0.3s;
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+.hero-stats {
+  position: absolute; bottom: 3rem; right: 8vw;
+  display: flex; gap: 3rem;
+  opacity: 0; animation: fade-up 0.8s 1.2s forwards;
+}
+.stat-item { text-align: right; }
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem; font-weight: 700;
+  color: var(--accent); display: block; line-height: 1;
+}
+.stat-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--muted);
+  display: block; margin-top: 0.3rem;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute; bottom: 3rem; left: 8vw;
+  display: flex; align-items: center; gap: 1rem;
+  font-family: 'DM Mono', monospace; font-size: 0.65rem;
+  letter-spacing: 0.2em; color: var(--muted);
+  opacity: 0; animation: fade-up 0.8s 1.5s forwards;
+}
+.scroll-line { width: 40px; height: 1px; background: var(--muted); }
+
+/* Section styles */
+section { padding: 8rem 8vw; }
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 1.5rem;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700; line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+.section-title em { font-style: italic; color: var(--gold); }
+.section-intro { max-width: 600px; color: var(--muted); line-height: 1.8; font-size: 1rem; }
+
+/* Stats Dashboard */
+#stats { background: var(--surface); }
+.stats-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5px; margin-top: 4rem;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.stat-card {
+  background: var(--card); padding: 3rem 2.5rem;
+  position: relative; overflow: hidden;
+  transition: background 0.3s;
+}
+.stat-card:hover { background: #1c1c28; }
+.stat-card::before {
+  content: ''; position: absolute; top: 0; left: 0;
+  width: 0; height: 2px; background: var(--accent);
+  transition: width 0.6s ease; 
+}
+.stat-card:hover::before { width: 100%; }
+.stat-card-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem; font-weight: 900;
+  color: var(--accent); line-height: 1;
+  display: block; margin-bottom: 0.5rem;
+}
+.stat-card-number.teal { color: var(--teal); }
+.stat-card-number.gold { color: var(--gold); }
+.stat-card-label {
+  font-size: 0.9rem; color: var(--muted); line-height: 1.5;
+}
+.stat-card-icon {
+  position: absolute; top: 2rem; right: 2rem;
+  font-size: 2rem; opacity: 0.1;
+}
+
+/* Counter animation */
+.count-up { transition: all 2s; }
+
+/* Facts Section */
+#facts { background: var(--bg); }
+.facts-container {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1.5px; margin-top: 4rem;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+.fact-card {
+  background: var(--card); padding: 2.5rem;
+  position: relative; overflow: hidden;
+  transition: all 0.4s; cursor: none;
+  opacity: 0; transform: translateY(20px);
+}
+.fact-card.visible { opacity: 1; transform: translateY(0); }
+.fact-card:hover { background: #1a1a25; }
+.fact-card::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(232,115,90,0.05) 0%, transparent 60%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.fact-card:hover::after { opacity: 1; }
+.fact-number {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.2em;
+  color: var(--accent); margin-bottom: 1rem; opacity: 0.7;
+}
+.fact-text {
+  font-size: 0.95rem; line-height: 1.7; color: var(--text);
+}
+.fact-text strong {
+  color: var(--gold); font-weight: 500;
+}
+.fact-tag {
+  display: inline-block; margin-top: 1.2rem;
+  padding: 0.25rem 0.75rem;
+  background: rgba(232,115,90,0.1);
+  border: 1px solid rgba(232,115,90,0.2);
+  border-radius: 2px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 0.15em;
+  color: var(--accent); text-transform: uppercase;
+}
+
+/* Myths Section */
+#myths { background: var(--surface); }
+.myths-list { margin-top: 4rem; display: flex; flex-direction: column; gap: 0; }
+.myth-item {
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  opacity: 0; transform: translateX(-20px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+.myth-item.visible { opacity: 1; transform: translateX(0); }
+.myth-header {
+  display: flex; align-items: flex-start; gap: 2rem;
+  padding: 2rem 0; cursor: none;
+  transition: all 0.3s;
+}
+.myth-header:hover { padding-left: 0.5rem; }
+.myth-badge {
+  flex-shrink: 0; width: 60px; height: 60px;
+  border-radius: 50%; background: rgba(224,85,85,0.1);
+  border: 1px solid rgba(224,85,85,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.1em;
+  color: var(--danger); flex-direction: column;
+  transition: all 0.3s;
+}
+.myth-item:hover .myth-badge {
+  background: rgba(224,85,85,0.2);
+  transform: scale(1.05);
+}
+.myth-content { flex: 1; }
+.myth-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.2em;
+  color: var(--danger); margin-bottom: 0.5rem; text-transform: uppercase;
+}
+.myth-claim {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-style: italic;
+  color: var(--muted); line-height: 1.4; margin-bottom: 1rem;
+}
+.myth-reality {
+  font-size: 0.9rem; line-height: 1.7; color: var(--text);
+  padding: 1.5rem; background: rgba(90,184,138,0.05);
+  border-left: 3px solid var(--success);
+  margin-bottom: 2rem; border-radius: 0 4px 4px 0;
+  max-height: 0; overflow: hidden; transition: max-height 0.5s ease, padding 0.3s;
+}
+.myth-reality.open { max-height: 200px; padding: 1.5rem; }
+.myth-toggle {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-family: 'DM Mono', monospace; font-size: 0.7rem;
+  letter-spacing: 0.1em; color: var(--teal); cursor: none;
+  border: none; background: none; transition: gap 0.2s;
+}
+.myth-toggle:hover { gap: 0.8rem; }
+.toggle-icon { transition: transform 0.3s; }
+.myth-item.expanded .toggle-icon { transform: rotate(180deg); }
+
+/* Map simulation */
+#map-section { background: var(--bg); position: relative; }
+.world-map-container {
+  margin-top: 4rem; background: var(--card);
+  border: 1px solid var(--border); border-radius: 4px;
+  padding: 3rem; overflow: hidden; position: relative;
+}
+.world-map-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; margin-bottom: 2rem; text-align: center;
+}
+.world-map-svg { width: 100%; max-height: 400px; }
+
+/* Risk gauge */
+.risk-gauges {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem; margin-top: 3rem;
+}
+.gauge-item { text-align: center; }
+.gauge-circle {
+  width: 120px; height: 120px;
+  position: relative; margin: 0 auto 1rem;
+}
+.gauge-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.gauge-bg { fill: none; stroke: var(--border); stroke-width: 8; }
+.gauge-fill { fill: none; stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset 2s ease; }
+.gauge-value {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 700;
+}
+.gauge-country {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem; letter-spacing: 0.1em;
+  color: var(--muted); text-transform: uppercase;
+}
+
+/* Timeline */
+#timeline { background: var(--surface); }
+.timeline-track {
+  position: relative; margin-top: 4rem;
+  padding-left: 2rem;
+}
+.timeline-track::before {
+  content: ''; position: absolute; left: 0;
+  top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--accent), var(--teal), transparent);
+}
+.timeline-event {
+  position: relative; margin-bottom: 3rem;
+  padding-left: 3rem;
+  opacity: 0; transform: translateX(20px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+.timeline-event.visible { opacity: 1; transform: translateX(0); }
+.timeline-dot {
+  position: absolute; left: -2rem;
+  width: 12px; height: 12px;
+  background: var(--accent); border-radius: 50%;
+  top: 0.3rem; transform: translateX(-50%);
+  box-shadow: 0 0 0 4px rgba(232,115,90,0.15);
+}
+.timeline-year {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem; letter-spacing: 0.15em;
+  color: var(--accent); margin-bottom: 0.4rem;
+}
+.timeline-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; margin-bottom: 0.5rem;
+}
+.timeline-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+/* Quiz Section */
+#quiz { background: var(--bg); }
+.quiz-container {
+  max-width: 750px; margin: 4rem auto 0;
+}
+.quiz-progress-bar {
+  height: 3px; background: var(--border);
+  border-radius: 2px; margin-bottom: 3rem; overflow: hidden;
+}
+.quiz-progress-fill {
+  height: 100%; background: linear-gradient(to right, var(--accent), var(--teal));
+  width: 0%; transition: width 0.5s ease;
+  border-radius: 2px;
+}
+.quiz-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 4px; padding: 3rem;
+  position: relative; overflow: hidden;
+  min-height: 320px;
+}
+.quiz-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 2rem;
+}
+.quiz-counter {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem; letter-spacing: 0.15em;
+  color: var(--muted);
+}
+.quiz-score-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem; padding: 0.3rem 0.8rem;
+  background: rgba(90,191,183,0.1);
+  border: 1px solid rgba(90,191,183,0.2);
+  border-radius: 2px; color: var(--teal);
+}
+.quiz-question {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem; line-height: 1.4;
+  margin-bottom: 2.5rem; min-height: 60px;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 0.75rem; }
+.quiz-option {
+  padding: 1rem 1.5rem; background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border); border-radius: 3px;
+  text-align: left; color: var(--text);
+  font-size: 0.9rem; cursor: none;
+  transition: all 0.2s; display: flex; align-items: center; gap: 1rem;
+}
+.quiz-option:hover:not(:disabled) {
+  background: rgba(232,115,90,0.08);
+  border-color: rgba(232,115,90,0.3);
+  padding-left: 1.8rem;
+}
+.quiz-option.correct {
+  background: rgba(90,184,138,0.1);
+  border-color: var(--success); color: var(--success);
+}
+.quiz-option.wrong {
+  background: rgba(224,85,85,0.1);
+  border-color: var(--danger); color: var(--danger);
+}
+.quiz-option:disabled { cursor: not-allowed; }
+.option-letter {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.1em;
+  color: var(--muted); flex-shrink: 0;
+  width: 20px;
+}
+.quiz-feedback {
+  margin-top: 1.5rem; padding: 1.2rem 1.5rem;
+  border-radius: 3px; font-size: 0.9rem; line-height: 1.6;
+  display: none;
+}
+.quiz-feedback.show { display: block; }
+.quiz-feedback.correct {
+  background: rgba(90,184,138,0.08);
+  border-left: 3px solid var(--success);
+  color: #b2e4cb;
+}
+.quiz-feedback.wrong {
+  background: rgba(224,85,85,0.08);
+  border-left: 3px solid var(--danger);
+  color: #f0b0b0;
+}
+.quiz-nav {
+  display: flex; justify-content: space-between;
+  align-items: center; margin-top: 2rem;
+}
+.quiz-next {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.8rem 1.8rem; background: var(--accent);
+  color: white; border: none; border-radius: 3px;
+  font-family: 'DM Mono', monospace; font-size: 0.75rem;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  cursor: none; transition: all 0.3s; display: none;
+}
+.quiz-next:hover { opacity: 0.85; }
+
+/* Results */
+.quiz-results {
+  text-align: center; padding: 2rem 0;
+  display: none;
+}
+.results-score {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem; font-weight: 900;
+  color: var(--accent); line-height: 1;
+  margin: 1rem 0;
+}
+.results-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem; letter-spacing: 0.2em;
+  color: var(--muted); text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+.results-message {
+  font-size: 1rem; color: var(--muted);
+  max-width: 500px; margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+.results-breakdown {
+  display: flex; justify-content: center; gap: 3rem;
+  margin: 2rem 0 3rem;
+}
+.breakdown-item {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem; text-align: center;
+}
+.breakdown-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; display: block;
+  line-height: 1; margin-bottom: 0.3rem;
+}
+.breakdown-num.correct { color: var(--success); }
+.breakdown-num.wrong { color: var(--danger); }
+.btn-restart {
+  padding: 0.9rem 2.5rem; background: transparent;
+  border: 1px solid var(--accent); color: var(--accent);
+  border-radius: 3px; font-family: 'DM Mono', monospace;
+  font-size: 0.8rem; letter-spacing: 0.1em;
+  cursor: none; transition: all 0.3s;
+}
+.btn-restart:hover { background: var(--accent); color: white; }
+
+/* Footer */
+footer {
+  background: var(--surface); border-top: 1px solid var(--border);
+  padding: 4rem 8vw; text-align: center;
+}
+.footer-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem; margin-bottom: 1rem;
+}
+.footer-sub {
+  font-size: 0.9rem; color: var(--muted);
+  max-width: 500px; margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+.footer-refs {
+  text-align: left; max-width: 700px; margin: 3rem auto 0;
+  padding-top: 2rem; border-top: 1px solid var(--border);
+}
+.footer-refs h4 {
+  font-family: 'DM Mono', monospace; font-size: 0.7rem;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 1rem;
+}
+.footer-refs p {
+  font-size: 0.8rem; color: var(--muted);
+  line-height: 2; opacity: 0.7;
+}
+
+/* Reveal animations */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Particles */
+.particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.particle {
+  position: absolute; width: 2px; height: 2px;
+  background: var(--accent); border-radius: 50%; opacity: 0;
+  animation: particle-float linear infinite;
+}
+@keyframes particle-float {
+  0% { opacity: 0; transform: translateY(100vh) scale(0); }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.3; }
+  100% { opacity: 0; transform: translateY(-10vh) scale(1.5); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  section { padding: 5rem 5vw; }
+  .hero { padding: 0 5vw; }
+  .facts-container { grid-template-columns: 1fr; }
+  .hero-stats { position: static; margin-top: 3rem; flex-direction: column; gap: 1.5rem; }
+  .hero h1 { font-size: 3rem; }
+  .stats-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-logo">FGM Awareness</div>
+  <ul class="nav-links">
+    <li><a href="#stats">Statistics</a></li>
+    <li><a href="#facts">Facts</a></li>
+    <li><a href="#myths">Myths</a></li>
+    <li><a href="#map-section">Global Reach</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+
+  <div class="hero-label">Female Genital Mutilation — Global Awareness</div>
+  <h1>Truth <em>Behind</em><span>The Silence</span></h1>
+  <p class="hero-sub">
+    Over 230 million girls and women have undergone FGM. Understanding the facts — and dismantling the myths — is the first step toward ending this practice.
+  </p>
+  <div class="hero-cta">
+    <a href="#facts" class="btn-primary">↓ Explore the Facts</a>
+    <a href="#quiz" class="btn-outline">Take the Quiz →</a>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    SCROLL TO EXPLORE
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-number" id="stat1">230M+</span>
+      <span class="stat-label">Women Affected</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" id="stat2">92</span>
+      <span class="stat-label">Countries Documented</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-number" id="stat3">78%</span>
+      <span class="stat-label">Medicalized in Egypt</span>
+    </div>
+  </div>
+</section>
+
+<!-- Statistics Dashboard -->
+<section id="stats">
+  <div class="reveal">
+    <div class="section-label">By The Numbers</div>
+    <h2 class="section-title">The <em>Scale</em> of the Crisis</h2>
+    <p class="section-intro">These are not just statistics — each number represents a life affected, a right violated, a body harmed.</p>
+  </div>
+  <div class="stats-grid reveal">
+    <div class="stat-card">
+      <span class="stat-card-icon">🌍</span>
+      <span class="stat-card-number" data-target="230">0</span>
+      <div class="stat-card-label">Million girls and women worldwide have undergone FGM — a 15% increase over the past 8 years</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card-icon">⚕️</span>
+      <span class="stat-card-number teal" data-target="78">0</span>
+      <div class="stat-card-label">Percent of FGM cases in Egypt are now performed by medical professionals (medicalization)</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card-icon">🏔️</span>
+      <span class="stat-card-number gold" data-target="95">0</span>
+      <div class="stat-card-label">Percent prevalence in rural Upper Egypt — among the highest documented rates in the country</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card-icon">💰</span>
+      <span class="stat-card-number" data-target="1.4">0</span>
+      <div class="stat-card-label">Billion USD is the annual global cost of treating FGM health complications, according to the WHO</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card-icon">📉</span>
+      <span class="stat-card-number teal" data-target="61">0</span>
+      <div class="stat-card-label">Percent prevalence among Egyptian girls aged 15–17 in 2014, down from 74% in 2008 — showing progress</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-card-icon">⚠️</span>
+      <span class="stat-card-number gold" data-target="68">0</span>
+      <div class="stat-card-label">Million more girls projected to be at risk by 2030 if prevention efforts are not significantly scaled up</div>
+    </div>
+  </div>
+</section>
+
+<!-- Facts Section -->
+<section id="facts">
+  <div class="reveal">
+    <div class="section-label">Part I</div>
+    <h2 class="section-title">15 <em>Verified</em> Facts</h2>
+    <p class="section-intro">Grounded in research from WHO, UNICEF, UNFPA and peer-reviewed clinical studies. Hover each card to explore.</p>
+  </div>
+  <div class="facts-container" id="factsGrid"></div>
+</section>
+
+<!-- Myths Section -->
+<section id="myths">
+  <div class="reveal">
+    <div class="section-label">Part II</div>
+    <h2 class="section-title">15 <em>Myths</em> — Debunked</h2>
+    <p class="section-intro">Dangerous misconceptions fuel the continuation of FGM. Click any myth to reveal the truth behind it.</p>
+  </div>
+  <div class="myths-list" id="mythsList"></div>
+</section>
+
+<!-- Global Reach / Map -->
+<section id="map-section">
+  <div class="reveal">
+    <div class="section-label">Global Reach</div>
+    <h2 class="section-title">Not <em>One Region's</em> Problem</h2>
+    <p class="section-intro">FGM is documented in at least 92 countries across Africa, Asia, the Middle East, and within diaspora communities worldwide.</p>
+  </div>
+
+  <div class="risk-gauges reveal">
+    <div class="gauge-item" data-pct="95" data-color="#e8735a" data-label="Upper Egypt (Rural)">
+      <div class="gauge-circle">
+        <svg class="gauge-svg" viewBox="0 0 42 42">
+          <circle class="gauge-bg" cx="21" cy="21" r="15.9"/>
+          <circle class="gauge-fill" cx="21" cy="21" r="15.9" stroke="#e8735a"
+            stroke-dasharray="100 100" stroke-dashoffset="100" data-pct="95"/>
+        </svg>
+        <div class="gauge-value"><span style="color:#e8735a">95%</span></div>
+      </div>
+      <div class="gauge-country">Rural Upper Egypt</div>
+    </div>
+    <div class="gauge-item" data-pct="87" data-color="#d4af7a" data-label="Somalia">
+      <div class="gauge-circle">
+        <svg class="gauge-svg" viewBox="0 0 42 42">
+          <circle class="gauge-bg" cx="21" cy="21" r="15.9"/>
+          <circle class="gauge-fill" cx="21" cy="21" r="15.9" stroke="#d4af7a"
+            stroke-dasharray="100 100" stroke-dashoffset="100" data-pct="87"/>
+        </svg>
+        <div class="gauge-value"><span style="color:#d4af7a">87%</span></div>
+      </div>
+      <div class="gauge-country">Somalia</div>
+    </div>
+    <div class="gauge-item" data-pct="76" data-color="#5abfb7" data-label="Guinea">
+      <div class="gauge-circle">
+        <svg class="gauge-svg" viewBox="0 0 42 42">
+          <circle class="gauge-bg" cx="21" cy="21" r="15.9"/>
+          <circle class="gauge-fill" cx="21" cy="21" r="15.9" stroke="#5abfb7"
+            stroke-dasharray="100 100" stroke-dashoffset="100" data-pct="76"/>
+        </svg>
+        <div class="gauge-value"><span style="color:#5abfb7">76%</span></div>
+      </div>
+      <div class="gauge-country">Guinea</div>
+    </div>
+    <div class="gauge-item" data-pct="50" data-color="#8a8795" data-label="Indonesia (under 11)">
+      <div class="gauge-circle">
+        <svg class="gauge-svg" viewBox="0 0 42 42">
+          <circle class="gauge-bg" cx="21" cy="21" r="15.9"/>
+          <circle class="gauge-fill" cx="21" cy="21" r="15.9" stroke="#8a8795"
+            stroke-dasharray="100 100" stroke-dashoffset="100" data-pct="50"/>
+        </svg>
+        <div class="gauge-value"><span style="color:#8a8795">~50%</span></div>
+      </div>
+      <div class="gauge-country">Indonesia (girls &lt;11)</div>
+    </div>
+    <div class="gauge-item" data-pct="61" data-color="#e8735a" data-label="Egypt (ages 15–17)">
+      <div class="gauge-circle">
+        <svg class="gauge-svg" viewBox="0 0 42 42">
+          <circle class="gauge-bg" cx="21" cy="21" r="15.9"/>
+          <circle class="gauge-fill" cx="21" cy="21" r="15.9" stroke="#e8735a"
+            stroke-dasharray="100 100" stroke-dashoffset="100" data-pct="61"/>
+        </svg>
+        <div class="gauge-value"><span style="color:#e8735a">61%</span></div>
+      </div>
+      <div class="gauge-country">Egypt (ages 15–17)</div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div style="margin-top: 5rem" class="reveal">
+    <div class="section-label">Legal Timeline</div>
+    <h3 style="font-family:'Playfair Display',serif; font-size:1.8rem; margin-bottom:0.5rem">Egypt's <em style="color:var(--gold)">Legislative Journey</em></h3>
+  </div>
+  <div class="timeline-track" id="timeline"></div>
+</section>
+
+<!-- Quiz Section -->
+<section id="quiz">
+  <div class="reveal" style="text-align:center">
+    <div class="section-label">Test Your Knowledge</div>
+    <h2 class="section-title" style="text-align:center">Interactive <em>Quiz</em></h2>
+    <p class="section-intro" style="margin: 0 auto 0">10 questions drawn from facts and myths in this document. How well do you really know this topic?</p>
+  </div>
+  <div class="quiz-container">
+    <div class="quiz-progress-bar">
+      <div class="quiz-progress-fill" id="quizProgress"></div>
+    </div>
+    <div class="quiz-card" id="quizCard">
+      <div id="quizContent">
+        <!-- filled by JS -->
+      </div>
+      <div class="quiz-results" id="quizResults"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <h3 class="footer-title">Together Against <em style="font-style:italic; color:var(--accent)">FGM</em></h3>
+  <p class="footer-sub">Education and awareness are the most powerful tools in ending harmful traditional practices. Share this resource.</p>
+  <div class="footer-refs">
+    <h4>References</h4>
+    <p>
+      [1] UNICEF (2024). Female Genital Mutilation: A Global Concern.<br>
+      [2] UNICEF Egypt (2020). FGM Data Snapshot.<br>
+      [3] Egypt Demographic and Health Survey (EDHS) 2014.<br>
+      [4] Library of Congress (2021). Egypt: Parliament Passes Law Toughening Penalties for FGM.<br>
+      [5] End FGM European Network. FGM Around the World.<br>
+      [6] World Health Organization (WHO). Female Genital Mutilation Fact Sheet.<br>
+      [7] UNFPA. Psychological Impact of FGM.<br>
+      [8] WHO (2020). Economic Cost of FGM.<br>
+      [9] UNFPA-UNICEF Joint Programme on the Elimination of FGM.<br>
+      [10] UNICEF. Changing Social Norms.<br>
+      [11] Al-Azhar University. Statement on FGM.<br>
+      [12] Equality Now. FGM and Religion.<br>
+      [13] WHO. Medicalization of FGM.<br>
+      [14] Global Citizen. Debunking Myths About FGM.<br>
+      [15] Forward UK. FGM Myths and Facts.
+    </p>
+  </div>
+  <p style="margin-top:3rem; font-family:'DM Mono',monospace; font-size:0.65rem; letter-spacing:0.15em; color:var(--muted); opacity:0.5">
+    COMPILED BY MOATAZ
+  </p>
+</footer>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animateCursor() {
+  cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+  rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// Particles
+(function() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (8 + Math.random() * 12) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.width = p.style.height = (1 + Math.random() * 3) + 'px';
+    p.style.opacity = Math.random() * 0.5;
+    container.appendChild(p);
+  }
+})();
+
+// Intersection Observer for reveals
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// Counter animation
+const counters = document.querySelectorAll('[data-target]');
+const counterObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseFloat(el.dataset.target);
+    const isDecimal = target % 1 !== 0;
+    const duration = 2000;
+    const start = performance.now();
+    function update(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      const val = ease * target;
+      el.textContent = isDecimal ? val.toFixed(1) : Math.round(val);
+      if (progress < 1) requestAnimationFrame(update);
+      else el.textContent = isDecimal ? target.toFixed(1) : target;
+    }
+    requestAnimationFrame(update);
+    counterObs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => counterObs.observe(c));
+
+// Gauge animation
+const gaugeObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll('.gauge-fill').forEach(circle => {
+      const pct = parseFloat(circle.dataset.pct);
+      const circumference = 2 * Math.PI * 15.9;
+      const offset = circumference - (pct / 100) * circumference;
+      circle.style.strokeDasharray = circumference;
+      circle.style.strokeDashoffset = circumference;
+      setTimeout(() => { circle.style.strokeDashoffset = offset; }, 200);
+    });
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.gauge-item').forEach(g => gaugeObs.observe(g));
+
+// Facts data
+const facts = [
+  { num: "01", tag: "Global", text: "<strong>230 million+</strong> girls and women worldwide have undergone FGM — a <strong>15% increase</strong> (30 million more) compared to 8 years prior (UNICEF, 2024)." },
+  { num: "02", tag: "Egypt", text: "Egypt has the <strong>highest rate of medicalized FGM</strong> globally — about <strong>78% of girls aged 1–14</strong> have the procedure performed by medical professionals." },
+  { num: "03", tag: "Regional", text: "In <strong>rural Upper Egypt</strong>, prevalence reaches <strong>~95%</strong>, far exceeding urban governorates and frontier regions." },
+  { num: "04", tag: "Progress", text: "Generational decline is visible: prevalence among <strong>Egyptian girls aged 15–17</strong> dropped from <strong>74% (2008) to 61% (2014)</strong>." },
+  { num: "05", tag: "Legal", text: "Egypt's 2021 legal amendment imposes a <strong>minimum of 5 years</strong> rigorous imprisonment — up to <strong>20 years</strong> if FGM leads to death or permanent disability." },
+  { num: "06", tag: "Medical", text: "In Egypt, <strong>Type I and Type II FGM</strong> (removal of clitoral glans and labia minora) are the most commonly documented forms of the practice." },
+  { num: "07", tag: "Global", text: "FGM is documented in at least <strong>92 countries</strong> — including parts of Asia (Indonesia, Malaysia) and the Middle East, not just Africa." },
+  { num: "08", tag: "Obstetric", text: "WHO clinical studies confirm FGM significantly increases risk of <strong>obstetric hemorrhage, prolonged labor</strong>, and <strong>emergency cesarean sections</strong>." },
+  { num: "09", tag: "Psychological", text: "Survivors frequently suffer from <strong>PTSD, anxiety, and depression</strong>, with symptoms persisting for <strong>decades</strong> after the procedure." },
+  { num: "10", tag: "Economic", text: "The global annual cost of treating FGM health complications is estimated at <strong>$1.4 billion USD</strong> — a figure set to rise without prevention." },
+  { num: "11", tag: "Future Risk", text: "Due to rapid population growth, <strong>68 million more girls</strong> will be at risk by 2030 unless prevention efforts are significantly scaled up." },
+  { num: "12", tag: "Social", text: "FGM persists as a <strong>collective social norm</strong> — fear of social exclusion and inability to marry often outweighs fear of legal repercussions in many communities." },
+  { num: "13", tag: "Infection", text: "Immediate complications frequently include <strong>septicemia, tetanus, and urinary retention</strong>, particularly in non-sterile environments." },
+  { num: "14", tag: "Asia", text: "<strong>Indonesia</strong> is one of the largest populations of cut women outside Africa — roughly <strong>half of girls under age 11</strong> have undergone a form of FGM." },
+  { num: "15", tag: "Religion", text: "The <strong>Al-Azhar Supreme Council of Islamic Research</strong> officially declared FGM has <strong>no basis in core Islamic Sharia</strong> and is a violation of the body." }
+];
+
+const factsGrid = document.getElementById('factsGrid');
+facts.forEach((f, i) => {
+  const card = document.createElement('div');
+  card.className = 'fact-card';
+  card.style.transitionDelay = (i % 2 * 0.1) + 's';
+  card.innerHTML = `
+    <div class="fact-number">FACT ${f.num}</div>
+    <p class="fact-text">${f.text}</p>
+    <span class="fact-tag">${f.tag}</span>
+  `;
+  factsGrid.appendChild(card);
+});
+
+const factObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fact-card').forEach(c => factObs.observe(c));
+
+// Myths data
+const myths = [
+  { claim: '"FGM is a religious requirement mandated by the Quran or the Bible."', reality: 'No holy text of any major religion mandates FGM. It is a cultural tradition that predates both Islam and Christianity and is condemned by many modern religious leaders.' },
+  { claim: '"Performing FGM under medical supervision eliminates the health risks."', reality: 'Medicalization does not prevent long-term complications such as chronic pain, sexual dysfunction, or psychological trauma, and it still constitutes a fundamental violation of human rights.' },
+  { claim: '"FGM is a necessary hygiene measure to ensure a woman is clean or pure."', reality: 'FGM actually impedes natural hygiene by obstructing the flow of urine and menstrual blood, which can lead to recurrent urinary tract infections and pelvic inflammatory disease.' },
+  { claim: '"FGM is a reliable method to ensure a girl remains a virgin until marriage."', reality: 'There is no biological link between the removal of genital tissue and a girl\'s sexual behavior or virginity. The practice is a social control mechanism, not a physical guarantee.' },
+  { claim: '"If a girl is not cut, her genitals will continue to grow excessively and become male-like."', reality: 'This is a biological fallacy. Female genitalia have a natural, limited growth pattern not affected by cutting, and the absence of FGM does not lead to abnormal growth.' },
+  { claim: '"Men in practicing communities universally refuse to marry women who have not undergone FGM."', reality: 'Modern surveys show an increasing number of men in Egypt and elsewhere prefer to marry uncut women, but they often remain silent due to perceived social pressure.' },
+  { claim: '"FGM is a rite of passage that helps a girl transition into a mature, respected woman."', reality: 'Rather than a beneficial transition, FGM is a traumatic event that often results in a loss of trust in caregivers and lifelong physical and emotional scars.' },
+  { claim: '"FGM increases a woman\'s fertility and her chances of conceiving children."', reality: 'FGM has no positive impact on fertility. The resulting infections and scarring can lead to tubal damage and increased rates of infertility.' },
+  { claim: '"FGM is a minor procedure equivalent to male circumcision."', reality: 'The two are not medically comparable. FGM involves the removal of healthy, functional tissue — similar to removing the entire glans of the penis — and carries far higher risks of permanent damage.' },
+  { claim: '"FGM cures women of hypersexuality or excessive sexual desire."', reality: 'This is a pseudo-scientific claim used to justify the suppression of female sexuality. There is no medical evidence that cutting "balances" or "cures" sexual drive.' },
+  { claim: '"The practice is only prevalent among uneducated or extremely poor families."', reality: 'While poverty is a factor, FGM persists across all socio-economic strata in Egypt, including among wealthy and highly educated urban families.' },
+  { claim: '"FGM makes the process of childbirth easier and less painful for the mother."', reality: 'FGM significantly increases the difficulty of birth due to inelastic scar tissue, which often tears and leads to severe obstetric complications.' },
+  { claim: '"The law in Egypt allows FGM if a doctor provides a certificate stating it is medically necessary."', reality: 'The 2021 legal amendments removed all medical exceptions, making it a crime for any doctor to perform the procedure regardless of any claimed "medical necessity."' },
+  { claim: '"FGM is an African problem that does not affect Western or developed nations."', reality: 'It is a global issue affecting diaspora communities in Europe, North America, and Australia, leading many of these countries to enact their own anti-FGM legislation.' },
+  { claim: '"If the practice were truly harmful, it would have died out naturally over thousands of years."', reality: 'Harmful traditional practices can persist for centuries due to deeply rooted social norms and gender inequality, even when their negative consequences are well-documented.' }
+];
+
+const mythsList = document.getElementById('mythsList');
+myths.forEach((m, i) => {
+  const item = document.createElement('div');
+  item.className = 'myth-item';
+  item.style.transitionDelay = (i * 0.05) + 's';
+  item.innerHTML = `
+    <div class="myth-header" onclick="toggleMyth(this)">
+      <div class="myth-badge">MYTH<br>${String(i+1).padStart(2,'0')}</div>
+      <div class="myth-content">
+        <div class="myth-label">× Myth</div>
+        <p class="myth-claim">${m.claim}</p>
+        <div class="myth-reality" id="myth-reality-${i}">
+          <strong style="color:var(--success); font-size:0.75rem; letter-spacing:0.1em; font-family:'DM Mono',monospace">✓ THE REALITY</strong><br><br>
+          ${m.reality}
+        </div>
+        <button class="myth-toggle">
+          <span>Reveal the truth</span>
+          <span class="toggle-icon">↓</span>
+        </button>
+      </div>
+    </div>
+  `;
+  mythsList.appendChild(item);
+});
+
+function toggleMyth(header) {
+  const item = header.closest('.myth-item');
+  const isExpanded = item.classList.contains('expanded');
+  item.classList.toggle('expanded');
+  const reality = item.querySelector('.myth-reality');
+  reality.classList.toggle('open');
+  const btn = item.querySelector('.myth-toggle span:first-child');
+  btn.textContent = isExpanded ? 'Reveal the truth' : 'Hide';
+}
+
+const mythObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.05 });
+document.querySelectorAll('.myth-item').forEach(m => mythObs.observe(m));
+
+// Timeline
+const timelineData = [
+  { year: "1994", title: "First Criminalization Attempt", desc: "Egypt's Health Minister issued a decree limiting FGM to health facilities — later overturned." },
+  { year: "1997", title: "Ministerial Ban", desc: "A new decree banned FGM from all hospitals and health facilities, public or private." },
+  { year: "2007", title: "Criminal Law Amendment", desc: "FGM was formally included in the Penal Code, making it a criminal offense with penalties." },
+  { year: "2016", title: "Stricter Penalties Introduced", desc: "Amendments to the Child Law increased prison sentences for those who perform FGM on minors." },
+  { year: "2021", title: "Landmark Legal Reform", desc: "Parliament passed sweeping amendments: 5-year minimum imprisonment, up to 20 years if the victim dies or is permanently disabled. All medical exceptions removed." }
+];
+
+const timelineEl = document.getElementById('timeline');
+timelineData.forEach((t, i) => {
+  const el = document.createElement('div');
+  el.className = 'timeline-event';
+  el.style.transitionDelay = (i * 0.1) + 's';
+  el.innerHTML = `
+    <div class="timeline-dot"></div>
+    <div class="timeline-year">${t.year}</div>
+    <div class="timeline-title">${t.title}</div>
+    <p class="timeline-desc">${t.desc}</p>
+  `;
+  timelineEl.appendChild(el);
+});
+
+const timelineObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.timeline-event').forEach(t => timelineObs.observe(t));
+
+// Quiz
+const quizQuestions = [
+  {
+    q: "As of 2024, how many girls and women worldwide have undergone FGM?",
+    options: ["Around 100 million", "Over 230 million", "Approximately 50 million", "Less than 30 million"],
+    answer: 1,
+    feedback: "According to UNICEF 2024, over 230 million girls and women have undergone FGM — a 15% increase compared to data from eight years prior."
+  },
+  {
+    q: "True or False: Major religions such as Islam and Christianity explicitly mandate FGM in their sacred texts.",
+    options: ["True — it is prescribed in religious texts", "False — no holy text mandates FGM", "Only Islam mandates it", "Only certain sects require it"],
+    answer: 1,
+    feedback: "No holy text of any major religion mandates FGM. It is a pre-Islamic, pre-Christian cultural practice condemned by modern religious leaders, including Al-Azhar."
+  },
+  {
+    q: "What percentage of FGM cases in Egypt are now performed by medical professionals (medicalized)?",
+    options: ["Around 20%", "Approximately 50%", "About 78%", "Nearly 100%"],
+    answer: 2,
+    feedback: "Egypt has the world's highest rate of medicalized FGM at approximately 78%, meaning the procedure is done by doctors — but medicalization does NOT make it safe or legal."
+  },
+  {
+    q: "Does FGM performed by a doctor eliminate long-term health risks?",
+    options: ["Yes, medical settings eliminate all risks", "No — chronic pain, sexual dysfunction and trauma persist", "Only if proper anesthesia is used", "Yes, but only for Type I FGM"],
+    answer: 1,
+    feedback: "Medicalization does not prevent long-term complications. Chronic pain, sexual dysfunction, psychological trauma, and childbirth complications persist regardless of who performs the procedure."
+  },
+  {
+    q: "What minimum prison sentence did Egypt introduce for performing FGM under the 2021 law?",
+    options: ["6 months", "1 year", "5 years", "10 years"],
+    answer: 2,
+    feedback: "Egypt's 2021 amendments set a minimum of 5 years rigorous imprisonment, with sentences of up to 20 years if the act leads to death or permanent disability."
+  },
+  {
+    q: "What does the WHO confirm about childbirth for women who have undergone FGM?",
+    options: ["Childbirth is easier due to reduced tissue", "FGM has no effect on childbirth", "Higher risks of hemorrhage, prolonged labor, and C-sections", "Delivery times are significantly shorter"],
+    answer: 2,
+    feedback: "WHO clinical studies confirm that women who have undergone FGM are significantly more likely to experience obstetric hemorrhage, prolonged labor, and emergency cesarean sections."
+  },
+  {
+    q: "FGM prevalence in rural Upper Egypt stands at approximately:",
+    options: ["25%", "50%", "75%", "95%"],
+    answer: 3,
+    feedback: "Prevalence in rural Upper Egypt is nearly 95% — among the highest rates documented anywhere in the country, compared to lower rates in urban areas."
+  },
+  {
+    q: "Is FGM exclusively an African problem, only found on that continent?",
+    options: ["Yes, FGM is only documented in Africa", "No — it occurs in 92+ countries including Asia and the Middle East", "It only occurs in sub-Saharan Africa", "It is primarily a Middle Eastern practice"],
+    answer: 1,
+    feedback: "FGM is documented in at least 92 countries, including Indonesia, Malaysia, parts of the Middle East, and diaspora communities in Europe, North America, and Australia."
+  },
+  {
+    q: "What is the estimated global annual cost of treating FGM-related health complications?",
+    options: ["$100 million", "$500 million", "$1.4 billion", "$10 billion"],
+    answer: 2,
+    feedback: "The WHO estimates the global cost of treating FGM health complications at $1.4 billion USD annually — a figure projected to rise without prevention efforts."
+  },
+  {
+    q: "Prevalence among Egyptian girls aged 15–17 dropped from 74% in 2008 to what percentage in 2014?",
+    options: ["70%", "61%", "45%", "30%"],
+    answer: 1,
+    feedback: "This decline from 74% to 61% represents real progress, particularly among younger generations, suggesting that awareness campaigns and legal reform are having an effect."
+  }
+];
+
+let currentQ = 0, score = 0, answered = false;
+
+function renderQuestion() {
+  const q = quizQuestions[currentQ];
+  const pct = (currentQ / quizQuestions.length) * 100;
+  document.getElementById('quizProgress').style.width = pct + '%';
+
+  document.getElementById('quizContent').innerHTML = `
+    <div class="quiz-meta">
+      <span class="quiz-counter">Question ${currentQ + 1} of ${quizQuestions.length}</span>
+      <span class="quiz-score-badge">Score: ${score}/${currentQ}</span>
+    </div>
+    <p class="quiz-question">${q.q}</p>
+    <div class="quiz-options" id="quizOptions">
+      ${q.options.map((opt, i) => `
+        <button class="quiz-option" onclick="selectOption(${i})" data-index="${i}">
+          <span class="option-letter">${['A','B','C','D'][i]}</span>
+          ${opt}
+        </button>
+      `).join('')}
+    </div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="quiz-nav">
+      <div></div>
+      <button class="quiz-next" id="quizNext" onclick="nextQuestion()">
+        ${currentQ < quizQuestions.length - 1 ? 'Next Question →' : 'See Results →'}
+      </button>
+    </div>
+  `;
+  answered = false;
+}
+
+function selectOption(idx) {
+  if (answered) return;
+  answered = true;
+  const q = quizQuestions[currentQ];
+  const options = document.querySelectorAll('.quiz-option');
+  const feedback = document.getElementById('quizFeedback');
+
+  options.forEach(btn => btn.disabled = true);
+  options[q.answer].classList.add('correct');
+
+  if (idx === q.answer) {
+    score++;
+    feedback.className = 'quiz-feedback show correct';
+    feedback.innerHTML = '<strong>✓ Correct!</strong> ' + q.feedback;
+  } else {
+    options[idx].classList.add('wrong');
+    feedback.className = 'quiz-feedback show wrong';
+    feedback.innerHTML = '<strong>✗ Not quite.</strong> ' + q.feedback;
+  }
+
+  document.getElementById('quizNext').style.display = 'inline-flex';
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= quizQuestions.length) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  document.getElementById('quizProgress').style.width = '100%';
+  const pct = Math.round((score / quizQuestions.length) * 100);
+  let msg = '';
+  if (pct >= 90) msg = "Outstanding! You have a deep understanding of the facts and myths surrounding FGM. You're equipped to educate others.";
+  else if (pct >= 70) msg = "Great work! You know a lot about this topic. Review the myths section to strengthen any gaps.";
+  else if (pct >= 50) msg = "A solid start. There's more to learn — explore the Facts and Myths sections above to deepen your knowledge.";
+  else msg = "This topic is complex and often misrepresented. We encourage you to explore the full site — every fact matters.";
+
+  document.getElementById('quizContent').innerHTML = '';
+  const results = document.getElementById('quizResults');
+  results.style.display = 'block';
+  results.innerHTML = `
+    <div class="section-label" style="text-align:center;margin-bottom:0.5rem">Quiz Complete</div>
+    <div class="results-score">${pct}%</div>
+    <div class="results-label">You scored ${score} out of ${quizQuestions.length}</div>
+    <p class="results-message">${msg}</p>
+    <div class="results-breakdown">
+      <div class="breakdown-item">
+        <span class="breakdown-num correct">${score}</span>
+        Correct
+      </div>
+      <div class="breakdown-item">
+        <span class="breakdown-num wrong">${quizQuestions.length - score}</span>
+        Incorrect
+      </div>
+    </div>
+    <button class="btn-restart" onclick="restartQuiz()">↺ Restart Quiz</button>
+  `;
+}
+
+function restartQuiz() {
+  currentQ = 0; score = 0; answered = false;
+  document.getElementById('quizResults').style.display = 'none';
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
