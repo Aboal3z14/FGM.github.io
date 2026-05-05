@@ -612,6 +612,124 @@ footer {
   100% { opacity: 0; transform: translateY(-10vh) scale(1.5); }
 }
 
+/* ── Quiz Counter Card ── */
+.quiz-counter-wrap {
+  max-width: 750px;
+  margin: 2.5rem auto 0;
+}
+.quiz-counter-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2.2rem 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  overflow: hidden;
+  transition: border-color 0.4s;
+}
+.quiz-counter-card:hover { border-color: rgba(232,115,90,0.3); }
+.quiz-counter-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--teal), var(--gold), var(--accent));
+  background-size: 300% 100%;
+  animation: shimmer-bar 4s linear infinite;
+}
+@keyframes shimmer-bar {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 300% 0%; }
+}
+.quiz-counter-card::after {
+  content: '';
+  position: absolute;
+  right: -50px; top: -50px;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,115,90,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.counter-icon-ring {
+  flex-shrink: 0;
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(232,115,90,0.35);
+  background: rgba(232,115,90,0.07);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  animation: icon-pulse 3s ease-in-out infinite;
+}
+@keyframes icon-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232,115,90,0.2); }
+  50%       { box-shadow: 0 0 0 10px rgba(232,115,90,0); }
+}
+.counter-text { flex: 1; }
+.counter-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+.counter-number-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.2rem;
+  line-height: 1;
+  margin-bottom: 0.35rem;
+}
+.counter-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.2rem;
+  font-weight: 900;
+  color: var(--accent);
+  transition: text-shadow 0.3s;
+}
+.counter-num.bump {
+  text-shadow: 0 0 30px rgba(232,115,90,0.7), 0 0 60px rgba(232,115,90,0.3);
+}
+.counter-plus {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--gold);
+  margin-bottom: 0.3rem;
+}
+.counter-sublabel {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.counter-live {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+.live-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  flex-shrink: 0;
+  animation: blink-dot 1.8s ease-in-out infinite;
+}
+@keyframes blink-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.25; }
+}
+.live-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.live-label strong { color: var(--success); }
+
 /* Responsive */
 @media (max-width: 768px) {
   nav { padding: 1rem 1.5rem; }
@@ -834,6 +952,26 @@ footer {
       </div>
       <div class="quiz-results" id="quizResults"></div>
     </div>
+
+    <!-- Counter sits right below the quiz card -->
+    <div class="quiz-counter-wrap">
+      <div class="quiz-counter-card">
+        <div class="counter-icon-ring">🌍</div>
+        <div class="counter-text">
+          <div class="counter-eyebrow">Community Impact</div>
+          <div class="counter-number-row">
+            <span class="counter-num" id="quizCounterNum">—</span>
+            <span class="counter-plus">+</span>
+          </div>
+          <div class="counter-sublabel">People who completed this quiz</div>
+          <div class="counter-live">
+            <div class="live-dot"></div>
+            <span class="live-label">Updates <strong>live</strong> with every completion</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -1231,6 +1369,82 @@ function restartQuiz() {
 }
 
 renderQuestion();
+
+// ── Quiz Counter (global via JSONBin.io) ──────────────────
+const JSONBIN_BIN_ID  = '69f99a77aaba88219771fb70';
+const JSONBIN_API_KEY = '$2a$10$J23YytGA9R3vTP3vqt60k.avLzX7GQ.lcgG15hMMa7bjSCY1OmtNW';
+const JSONBIN_URL     = `https://api.jsonbin.io/v3/b/69f99a77aaba88219771fb70`;
+
+let _cachedCount = 100;
+
+function animateCountTo(target, duration = 1100) {
+  const el = document.getElementById('quizCounterNum');
+  if (!el) return;
+  const raw = el.textContent.replace(/[^0-9]/g, '');
+  const start = raw ? parseInt(raw, 10) : Math.max(target - 1, 0);
+  const startTime = performance.now();
+  function tick(now) {
+    const progress = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(start + (target - start) * eased).toLocaleString();
+    if (progress < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      el.textContent = target.toLocaleString();
+      el.classList.add('bump');
+      setTimeout(() => el.classList.remove('bump'), 700);
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+async function fetchCount() {
+  try {
+    const res = await fetch(`${JSONBIN_URL}/latest`, {
+      headers: { 'X-Access-Key': JSONBIN_API_KEY }
+    });
+    const data = await res.json();
+    return data.record.count ?? 100;
+  } catch (e) {
+    return _cachedCount;
+  }
+}
+
+async function saveCount(n) {
+  try {
+    await fetch(JSONBIN_URL, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Access-Key': JSONBIN_API_KEY
+      },
+      body: JSON.stringify({ count: n })
+    });
+  } catch (e) { /* fail silently */ }
+}
+
+async function initCounter() {
+  const el = document.getElementById('quizCounterNum');
+  if (el) el.textContent = '…';
+  _cachedCount = await fetchCount();
+  animateCountTo(_cachedCount);
+}
+
+async function incrementCounter() {
+  _cachedCount = await fetchCount();
+  const next = _cachedCount + 1;
+  _cachedCount = next;
+  animateCountTo(next);
+  await saveCount(next);
+}
+
+initCounter();
+
+const _origShowResults = showResults;
+showResults = function() {
+  _origShowResults();
+  incrementCounter();
+};
   
 </script>
 </body>
